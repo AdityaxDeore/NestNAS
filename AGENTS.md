@@ -29,12 +29,13 @@ On Windows, run the same tests natively in Git Bash: `go vet ./... && go test ./
 ## Layout
 
 ```
-main.go, restart_*.go   CLI (serve | service | version); restarting into an installed update
+main.go                 command line entry point (it stays at the root for `go install`)
 install.sh, install.ps1 one-line installers (their URLs are published; keep them at the root)
 pkg/app                 public, stdlib-only API to embed the server (used by desktop/)
 android/                Android app (WebView, QR pairing, pinned NestNAS CA); built in CI
 desktop/                native window (separate Go module, Wails) and its .deb packaging
 internal/
+  cli/                  the commands: serve, service, user reset-password, restart after an update
   server/               HTTP API and dashboard hosting (one package, files grouped by prefix):
     server.go             Server struct, routes, middleware, JSON helpers
     auth.go               sessions, setup, login, /api/me, password
@@ -85,7 +86,7 @@ New server code goes in the file whose prefix matches its area; start a new pref
 
 ## Hard constraints
 
-- **Go 1.27** (`go.mod` says 1.27; CI and releases build with it). Keep it on a supported Go release (the newest two get security fixes): releases ship Go's own TLS and HTTP code, so an old toolchain means unpatched downloads.
+- **Go 1.27** (`go.mod` says 1.27.5; CI and releases build with that version). Keep it on a supported Go release (the newest two get security fixes): releases ship Go's own TLS and HTTP code, so an old toolchain means unpatched downloads.
 - **Stdlib only in the root module.** Zero dependencies is a feature (tiny audit surface, trivial builds). The native desktop app lives in its own module `desktop/` (Wails v2.17, WebKitGTK 4.0 on Linux) and imports the core only through the public `pkg/app` package; `internal/` stays private. Never add Wails or other dependencies to the root `go.mod`.
 - **No separate frontend build.** The dashboard UI stays vanilla JS in `internal/web/index.html`. No npm, no bundler. (npm is used only by the website in `site/` and by the browser checks in `tests/ui/`, which are test tooling and ship nothing.)
 - **Beginner-first.** Any new feature must be usable from the web UI. Error messages are plain English, not Go errors.
