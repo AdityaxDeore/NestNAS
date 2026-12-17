@@ -26,7 +26,7 @@ const sections = [
   ],
   [
     "What the server stores",
-    "Your NAS stores your files in the folder you chose, encrypted at rest, along with the accounts you create on it, their password hashes, and settings such as share links. File names, sizes and dates are not encrypted. Optional features that reach the internet — update checks, the one-time AI model download — only run when you turn them on or ask for them. The details are in the user guide and the security policy.",
+    "Your NAS stores your files in the folder you chose, encrypted at rest if you turn encryption on, along with the accounts you create on it, their password hashes, and settings such as share links. File names, sizes and dates are not encrypted. Optional features that reach the internet — update checks, the one-time AI model download — only run when you turn them on or ask for them. The details are in the user guide and the security policy.",
   ],
   [
     "How to delete your data",
