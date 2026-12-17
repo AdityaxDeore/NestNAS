@@ -377,3 +377,24 @@ The key-derivation code is checked against the official RFC test vectors and Ope
 - **Phones:** iPhone Safari can't upload in the background, so keep the Backup page open.
 - **Health:** most USB drives don't report temperature or SMART data; with `smartmontools` installed NestNAS can read them (usually needs root or administrator rights). Windows shows everything except the processor temperature, which Windows only gives to administrators. macOS shows fewer readings.
 - Each new device needs the certificate once; sessions end when NestNAS restarts.
+
+## Share a folder with another NestNAS user
+
+Open the folder in **Files**, select **Share this folder**, and select the
+other person's NestNAS username. Choose read-only access for browsing and
+downloads, or read-write access to upload, create folders, rename and delete items.
+Cancel or Escape closes the dialog without granting access.
+The recipient opens the folder from **Shared with me** in Files or in the
+WebDAV drive. If that WebDAV name is already taken, NestNAS adds a number.
+
+The folder stays in the owner's storage. New files and versions count
+against the owner's allowance, regardless of who writes them. WebDAV moves
+and copies through a share stay within that share. Grants follow folders and their parents when moved
+or renamed in Files or WebDAV. Deleting a folder revokes all grants beneath
+it, even if you restore it or reuse the name. Open **Shared with me** again
+to find a renamed WebDAV folder, listed as **photos (alice)**.
+
+Either person can choose **Remove access** in Files. Removing a grant or
+an account's grants leaves the contents on disk. The separate administrator
+option to permanently delete a user's files still deletes that user's own
+data when selected.

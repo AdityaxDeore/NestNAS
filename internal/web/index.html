@@ -489,6 +489,56 @@ main>*{animation:none}
 .qr .qrimg{flex:none;width:176px;height:176px;background:#fff;border-radius:10px;padding:6px;box-sizing:border-box}
 .qr div{display:flex;flex-direction:column;gap:6px;min-width:0}.qr span{font-size:13px;color:var(--mute)}.qr.wide{grid-column:1/-1}.qr span a{color:var(--accent)}.qr code{font-size:12px;word-break:break-all}
 @media (max-width:560px){.qr{flex-direction:column;align-items:center;text-align:center}}
+.share-dialog{width:min(420px,92vw);margin:auto;padding:24px;border-radius:20px;background:var(--panel);color:inherit;border:1px solid var(--line);overflow-wrap:anywhere}
+.share-dialog::backdrop{background:rgba(0,0,0,.55)}
+.share-dialog select{display:block;width:100%;padding:12px;margin:8px 0 16px;border:1px solid var(--line);border-radius:12px;color:inherit;background:var(--panel2)}
+.sh-panel{padding:14px 16px}
+.sh-row{display:flex;align-items:center;gap:4px;min-width:0}
+.sh-info{display:flex;align-items:center;gap:12px;flex:1;min-width:0;padding:6px;border-radius:14px;text-align:left}
+.sh-ico{flex:none;width:40px;height:40px;border-radius:12px;background:var(--tint);color:var(--accent);display:grid;place-items:center}
+.sh-ico .ic{width:20px;height:20px}
+.sh-txt{min-width:0;display:flex;flex-direction:column;gap:1px}
+.sh-txt b{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-txt small{color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-out{margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+.sh-out>summary{cursor:pointer;font:600 12px/1.2 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding:6px 4px}
+.sh-view{margin-top:12px}
+.frow.shared .ftx small{display:block}
+.sh-sub{margin:4px 4px 0;color:var(--mute);font-size:13px}
+.sh-tools{display:flex;gap:8px;margin:12px 0 0}
+.bell{position:relative;flex:none}
+dialog.notif{padding:0;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:inherit;width:min(390px,calc(100vw - 24px));max-height:min(72vh,560px);overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog.notif::backdrop{background:rgba(0,0,0,.28)}
+.nhead{display:flex;align-items:center;justify-content:space-between;padding:14px 12px 10px 20px;position:sticky;top:0;background:var(--panel)}
+.nhead h2{margin:0;font-size:17px}
+.ncard{display:flex;gap:12px;align-items:flex-start;padding:14px 20px;border-top:1px solid var(--line);transition:opacity .3s,background .3s}
+.ncard .avatar{flex:none;width:36px;height:36px}
+.ntx{min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.ntx small{color:var(--mute);font-size:12px}
+.ncard.done{background:var(--tint);color:var(--mute)}
+.nact{display:flex;gap:8px;margin-top:10px}
+.nact button{padding:7px 18px;font-size:13px}
+.ntx .err{color:var(--bad);font-size:12px}
+.ntx .err:empty{display:none}
+.nempty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:30px 24px 36px;text-align:center;color:var(--mute);font-size:13px}
+.nempty .ic{width:30px;height:30px;color:var(--accent)}
+.nempty b{color:var(--text);font-size:15px}
+@media (min-width:901px){.top .bell{position:absolute;top:21px;right:14px}}
+@media (max-width:900px){dialog.notif{width:100%;max-width:none;margin:auto 0 0;border-radius:22px 22px 0 0;animation:sheetin .28s var(--ease)}}
+@media (min-width:901px){dialog.notif{margin:0;animation:rise .18s var(--ease)}}
+.bell .badge{position:absolute;top:-3px;right:-3px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--bad);color:#fff;font:600 10px/16px var(--sans);text-align:center;box-sizing:border-box;pointer-events:none}
+.sh-tools button{padding:7px 14px;font-size:13px}
+.sh-grid{margin-top:12px}
+.sh-grid .gcard{position:relative}
+.sh-grid .shared-open{display:block;width:100%;padding:0;background:transparent;color:inherit;border:0;font:inherit;text-align:left}
+.sh-grid .shared-open:hover{filter:none}
+.sh-grid .gname{white-space:nowrap;text-overflow:ellipsis;max-height:none}
+.sh-grid .gmore{position:absolute;top:6px;right:6px;z-index:2;width:30px;height:30px;background:rgba(0,0,0,.5);color:#fff}
+.sh-empty{margin:14px 4px 4px;color:var(--mute);font-size:14px}
+.share-dialog h2{font-size:18px;margin:0 0 4px}
+.sheet-list{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+.sheet-list button,.share-dialog .sheet-x{width:100%}
+@media (max-width:640px){.share-dialog.sheet{width:100%;max-width:none;margin:auto 0 0;border-radius:20px 20px 0 0}}
 </style>
 </head>
 <body>
@@ -529,6 +579,7 @@ const ICONS = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',
   more: '<circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
   logout: '<path d="M15 4h3a2 2 0 012 2v12a2 2 0 01-2 2h-3M10 8l-4 4 4 4M6 12h10"/>',
+  bell: '<path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 003.4 0"/>',
   list: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   gridview: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
   chev: '<path d="M9 6l6 6-6 6"/>',
@@ -800,7 +851,7 @@ function viewShell() {
   const tabs = TABS.filter(t => !t[2] || state.me.admin);
   $app.innerHTML = `<a class="skip" id="skip" href="#main">Skip to content</a><header class="top"><div class="brand">${NEST}<span>NestNAS</span></div>
     <nav aria-label="Sections">${tabs.map(t => `<button class="nv ${PRIMARY.includes(t[0]) ? "pri" : "sec"} ${state.tab === t[0] ? "on" : ""}" data-t="${t[0]}" title="${t[1]}"><span class="ti">${ico(t[3])}</span><span class="tl">${t[1]}</span></button>`).join("")}<button class="nv morebtn ${PRIMARY.includes(state.tab) ? "" : "on"}" id="more"><span class="ti">${ico("more")}</span><span class="tl">More</span></button></nav>
-    <div class="who"><span class="avatar">${esc(state.me.name.slice(0, 1))}</span><span class="nm">${esc(state.me.name)}</span><button class="ib" id="out" title="Log out" aria-label="Log out">${ico("logout")}</button></div></header>
+    <div class="who"><span class="avatar">${esc(state.me.name.slice(0, 1))}</span><span class="nm">${esc(state.me.name)}</span><button class="ib bell" id="bell" title="Notifications" aria-label="Notifications">${ico("bell")}<span class="badge" id="bellbadge" hidden></span></button><button class="ib" id="out" title="Log out" aria-label="Log out">${ico("logout")}</button></div></header>
     ${state.moving ? `<div class="card" style="border-color:var(--accent);max-width:1040px;margin:16px auto 0;padding:16px 20px">${ico("drive")} Your storage is being moved to a new location. Files are paused until it finishes; this page carries on by itself.</div>` : ""}
     ${state.storageOk || state.moving ? "" : `<div class="card" style="border-color:var(--bad);color:var(--bad);max-width:1040px;margin:16px auto 0;padding:16px 20px">${ico("drive")} Your storage drive isn't connected. Plug it back in and this page continues by itself. Nothing is being saved to this computer's own disk in the meantime.</div>`}
     <main id="main" tabindex="-1"></main>`;
@@ -811,6 +862,10 @@ function viewShell() {
   });
   $("more").onclick = () => sheet("More", tabs.filter(t => !PRIMARY.includes(t[0])).map(t => ({ icon: t[3], label: t[1], run: () => openTab(t[0]) })));
   $("out").onclick = async () => { await api("/api/logout", { body: {} }); state.me = null; boot(); };
+  $("bell").onclick = openNotifications;
+  refreshBell();
+  clearInterval(window.__bellTimer);
+  window.__bellTimer = setInterval(() => { if (!document.hidden) refreshBell(); }, 30000);
   if (state.moving) { setTimeout(async () => { try { const st = await fetch("/api/status").then(r => r.json()); if (!st.moving) { state.moving = false; state.storageOk = st.storage_ok !== false; } } catch (e) {} if (state.me) viewShell(); }, 2000); }
   renderMain();
 }
@@ -863,6 +918,307 @@ function iconKind(it) {
   return /\.(zip|tar|gz|tgz|7z|rar|bz2|xz)$/i.test(it.name) ? "archive" : "file";
 }
 
+function shareDialog(title, fields, submit, save) {
+  const dialog = document.createElement("dialog");
+  dialog.className = "share-dialog";
+  dialog.setAttribute("aria-labelledby", "share-title");
+  dialog.innerHTML = `<form><h2 id="share-title">${esc(title)}</h2>${fields}
+    <div class="err" role="alert"></div><div class="toolbar">
+    <button type="button" class="ghost">Cancel</button><button type="submit">${esc(submit)}</button></div></form>`;
+  document.body.append(dialog);
+  dialog.onclose = () => dialog.remove();
+  dialog.querySelector("button").onclick = () => dialog.close();
+  dialog.querySelector("form").onsubmit = async e => {
+    e.preventDefault();
+    const btn = dialog.querySelector("[type=submit]");
+    if (btn.disabled) return;
+    btn.disabled = true;
+    try { await save(new FormData(e.target)); dialog.close(); }
+    catch (err) { dialog.querySelector(".err").textContent = err.message; btn.disabled = false; }
+  };
+  dialog.showModal();
+}
+
+const mk = (tag, cls, html) => {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (html != null) n.innerHTML = html;
+  return n;
+};
+
+function actionSheet(title, actions) {
+  const dialog = mk("dialog", "share-dialog sheet");
+  dialog.setAttribute("aria-label", title);
+  dialog.innerHTML = `<h2>${esc(title)}</h2><div class="sheet-list"></div><button type="button" class="ghost sheet-x">Cancel</button>`;
+  actions.forEach(a => {
+    const b = mk("button", a.danger ? "danger" : "ghost", esc(a.label));
+    b.type = "button";
+    b.onclick = () => { dialog.close(); a.run(); };
+    dialog.querySelector(".sheet-list").append(b);
+  });
+  dialog.querySelector(".sheet-x").onclick = () => dialog.close();
+  dialog.onclose = () => dialog.remove();
+  document.body.append(dialog);
+  dialog.showModal();
+}
+
+async function incomingShares() {
+  try {
+    const { shares } = await api("/api/folder-shares");
+    return shares.filter(share => share.recipient === state.me.name && share.accepted);
+  } catch (e) { return []; }
+}
+
+async function refreshBell() {
+  if (!state.me) return;
+  try {
+    const { shares } = await api("/api/folder-shares");
+    state.invites = shares.filter(share => share.recipient === state.me.name && !share.accepted);
+  } catch (e) { return; }
+  const badge = $("bellbadge");
+  if (!badge) return;
+  const n = state.invites.length;
+  badge.hidden = !n;
+  badge.textContent = n > 9 ? "9+" : String(n);
+  $("bell").setAttribute("aria-label", n ? `Notifications, ${n} new` : "Notifications");
+}
+
+async function openNotifications() {
+  await refreshBell();
+  const dialog = mk("dialog", "notif");
+  dialog.setAttribute("aria-label", "Notifications");
+  dialog.innerHTML = `<div class="nhead"><h2>Notifications</h2><button type="button" class="ib" aria-label="Close">${ico("x")}</button></div><div class="nlist"></div>`;
+  const list = dialog.querySelector(".nlist");
+  const empty = () => {
+    if (!list.querySelector(".ncard")) list.innerHTML = `<div class="nempty">${ico("bell")}<b>You're all caught up</b><span>When someone shares a folder with you, it shows up here.</span></div>`;
+  };
+  (state.invites || []).forEach(share => {
+    const leaf = share.path.split("/").pop();
+    const card = mk("div", "ncard", `<span class="avatar">${esc(share.owner.slice(0, 1))}</span><div class="ntx"><span><b>${esc(share.owner)}</b> shared <b>${esc(leaf)}</b> with you</span><small>${share.write ? "Can view and edit" : "Can view"}</small><div class="nact"></div><div class="err" role="alert"></div></div>`);
+    const answer = async accept => {
+      card.querySelectorAll("button").forEach(b => { b.disabled = true; });
+      try {
+        await api("/api/folder-shares/respond", { body: { id: share.id, accept } });
+      } catch (e) {
+        card.querySelector(".err").textContent = e.message;
+        card.querySelectorAll("button").forEach(b => { b.disabled = false; });
+        return;
+      }
+      card.querySelector(".ntx").innerHTML = `<span>${accept ? `<b>${esc(leaf)}</b> was added to Files` : `You turned down <b>${esc(leaf)}</b>`}</span>`;
+      card.classList.add("done");
+      setTimeout(() => { card.remove(); empty(); }, 1400);
+      await refreshBell();
+      if (state.tab === "files" && $("main")) renderMain();
+    };
+    const yes = mk("button", null, "Accept");
+    const no = mk("button", "ghost", "Reject");
+    yes.type = no.type = "button";
+    yes.onclick = () => answer(true);
+    no.onclick = () => answer(false);
+    card.querySelector(".nact").append(yes, no);
+    list.append(card);
+  });
+  empty();
+  dialog.querySelector(".nhead .ib").onclick = () => dialog.close();
+  dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+  dialog.onclose = () => dialog.remove();
+  document.body.append(dialog);
+  dialog.showModal();
+  const bell = $("bell");
+  if (bell && window.innerWidth > 900) {
+    // On a wide screen it opens beside the bell, like a menu.
+    const r = bell.getBoundingClientRect(), w = dialog.offsetWidth;
+    const hgt = dialog.offsetHeight;
+    dialog.style.left = Math.max(12, Math.min(r.right + 12, window.innerWidth - w - 12)) + "px";
+    dialog.style.top = Math.max(12, Math.min(r.top - 4, window.innerHeight - hgt - 12)) + "px";
+  }
+  const first = dialog.querySelector(".nact button");
+  if (first) first.focus();
+}
+
+// "Shared by you": the folders you have offered, with who can see them. Folders shared with you
+// sit in the Files list (see addSharedFolders), like folders of your own.
+async function folderSharesPanel(container) {
+  const folder = state.path;
+  const username = state.me.name;
+  const { shares, users } = await api("/api/folder-shares");
+  if (!container.isConnected) return;
+  const owned = shares.filter(share => share.owner === username);
+  const shareButton = $("shr");
+  if (shareButton) {
+    shareButton.hidden = !users.length || !folder.split("/").some(Boolean);
+    shareButton.onclick = () => shareDialog("Share this folder", `
+      <p class="small mute">${esc(folder)}</p>
+      <label>Share with<select name="recipient" required><option value="">Choose a user</option>
+      ${users.map(name => `<option>${esc(name)}</option>`).join("")}</select></label>
+      <label>Access<select name="access"><option value="read">View only</option>
+      <option value="write">Can edit</option></select></label>
+      <p class="small mute">They get a notification and choose whether to accept.</p>`, "Share", async data => {
+        await api("/api/folder-shares", { body: { recipient: data.get("recipient"), path: folder, write: data.get("access") === "write" } });
+        await folderSharesPanel(container);
+      });
+  }
+  container.replaceChildren();
+  container.hidden = !owned.length;
+  if (container.hidden) return;
+  const out = mk("details", "sh-out");
+  out.style.cssText = "margin:0;border:0;padding:0";
+  out.append(mk("summary", null, `Shared by you · ${owned.length}`));
+  owned.forEach(share => {
+    const leaf = share.path.split("/").pop();
+    const row = mk("div", "sh-row");
+    const stop = mk("button", "ib", ico("x"));
+    stop.type = "button";
+    stop.title = "Stop sharing";
+    stop.setAttribute("aria-label", `Stop sharing ${leaf} with ${share.recipient}`);
+    stop.onclick = guard(() => shareDialog("Stop sharing?", `<p>${esc(share.recipient)} will no longer see ${esc(leaf)}. Your files are not touched.</p>`, "Stop sharing", async () => {
+      await api("/api/folder-shares/revoke", { body: { id: share.id } });
+      await folderSharesPanel(container);
+    }));
+    row.append(mk("div", "sh-info", `<span class="sh-ico">${ico("users")}</span><span class="sh-txt"><b>${esc(leaf)}</b><small>${esc(share.recipient)} · ${share.write ? "Can edit" : "View only"}${share.accepted ? "" : " · Waiting for reply"}</small></span>`), stop);
+    out.append(row);
+  });
+  container.append(out);
+}
+
+// Folders shared with you, as part of the Files list at Home: same rows and tiles as your own folders.
+function addSharedFolders(container, isGallery, shares) {
+  container.appendChild(mk("div", "ghead", `<span>Shared with you</span><small>${shares.length}</small>`));
+  shares.forEach(share => {
+    const leaf = share.path.split("/").pop();
+    const sub = `Shared by ${share.owner} · ${share.write ? "Can edit" : "View only"}`;
+    const open = guard(() => openSharedFolder(share, ""));
+    const remove = guard(() => shareDialog("Remove from my list?", `<p>${esc(leaf)} from ${esc(share.owner)} will disappear from your list. They can share it with you again.</p>`, "Remove", async () => {
+      await api("/api/folder-shares/revoke", { body: { id: share.id } });
+      await tabFiles();
+    }));
+    if (isGallery) {
+      const card = mk("div", "gcard", `<div class="gimg"><span class="gico k-folder">${ico("users")}</span></div><div class="gname">${esc(leaf)}</div>`);
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+      card.setAttribute("aria-label", `${leaf}. ${sub}`);
+      card.onclick = open;
+      card.onkeydown = e => { if (e.target === card && e.key === "Enter") open(); };
+      container.appendChild(card);
+      return;
+    }
+    const row = mk("div", "frow shared", `<div class="fn" tabindex="0" role="button" aria-label="${esc(leaf)}. ${esc(sub)}"><span class="ft k-folder">${ico("users")}</span><div class="ftx"><b>${esc(leaf)}</b><small>${esc(sub)}</small></div></div><span class="fsz"></span><span class="fdt"></span><div class="acts"><button class="ib" data-a="rm" title="Remove from my list" aria-label="Remove ${esc(leaf)} from my list">${ico("x")}</button><button class="ib morerow" aria-label="More actions for ${esc(leaf)}">${ico("more")}</button></div>`);
+    const fn = row.querySelector(".fn");
+    fn.onclick = open;
+    fn.onkeydown = e => { if (e.target === fn && e.key === "Enter") open(); };
+    row.querySelector("[data-a]").onclick = e => { e.stopPropagation(); remove(); };
+    row.querySelector(".morerow").onclick = e => { e.stopPropagation(); actionSheet(leaf, [{ label: "Remove from my list", danger: true, run: remove }]); };
+    container.appendChild(row);
+  });
+}
+
+// Open a folder shared with you inside the Files card, with breadcrumbs back to Home.
+async function openSharedFolder(share, rel) {
+  const endpoint = (action, target, name) => "/api/shared-files?" + new URLSearchParams({
+    id: share.id, action, path: target, ...(name ? { name } : {}),
+  });
+  const { items } = await api(endpoint("list", rel));
+  const card = $("fcard");
+  if (!card) return;
+  let view = $("shview");
+  if (!view) {
+    view = mk("div", "sh-view");
+    view.id = "shview";
+    card.append(view);
+  }
+  view.replaceChildren();
+  ["tbl", "gal", "drop", "prog", "selbar", "vl", "grp", "mk", "up", "shr"].forEach(id => { const n = $(id); if (n) n.style.display = "none"; });
+  const seg = $("vl") && $("vl").parentElement;
+  if (seg) seg.style.display = "none";
+  const leaf = share.path.split("/").pop();
+  let html = `<a data-home style="display:inline-flex;align-items:center;gap:6px">${ico("home")} Home</a>${ico("chev")}<a data-r="">${esc(leaf)}</a>`;
+  let acc = "";
+  rel.split("/").filter(Boolean).forEach(part => { acc = acc ? acc + "/" + part : part; html += `${ico("chev")}<a data-r="${esc(acc)}">${esc(part)}</a>`; });
+  const crumbs = $("crumbs");
+  crumbs.innerHTML = html;
+  crumbs.querySelector("[data-home]").onclick = () => { state.path = ""; tabFiles(); };
+  crumbs.querySelectorAll("[data-r]").forEach(a => { a.onclick = guard(() => openSharedFolder(share, a.dataset.r)); });
+  view.append(mk("p", "sh-sub", `Shared by ${esc(share.owner)} · ${share.write ? "Can edit" : "View only"}`));
+  const here = name => rel ? rel + "/" + name : name;
+  const refresh = () => openSharedFolder(share, rel);
+  const mutate = async (action, target, name) => {
+    await api(endpoint(action, target, name), { method: "POST" });
+    await refresh();
+  };
+  const nameField = name => `<label>Name<input name="name" required pattern="[^/]+" value="${esc(name)}"></label>`;
+  const download = target => { location.href = endpoint("download", target); };
+  if (share.write) {
+    const tools = mk("div", "sh-tools");
+    const newFolder = mk("button", "ghost", `${ico("plus")} New folder`);
+    newFolder.type = "button";
+    newFolder.onclick = guard(() => shareDialog("New folder", nameField(""), "Create",
+      data => mutate("mkdir", here(data.get("name")))));
+    const picker = mk("input");
+    picker.type = "file";
+    picker.multiple = true;
+    picker.hidden = true;
+    picker.onchange = guard(async () => {
+      try {
+        for (const file of picker.files) {
+          const response = await fetch(endpoint("upload", rel, file.name), { method: "PUT", body: file });
+          if (!response.ok) throw new Error((await response.json()).error || "Upload failed");
+        }
+      } finally { await refresh(); }
+    });
+    const upload = mk("button", "ghost", `${ico("upload")} Upload`);
+    upload.type = "button";
+    upload.onclick = () => picker.click();
+    tools.append(newFolder, upload, picker);
+    view.append(tools);
+  }
+  if (!items.length) view.append(mk("p", "sh-empty", "This folder is empty"));
+  const grid = mk("div", "gal sh-grid");
+  view.append(grid);
+  const previews = items.filter(it => !it.dir && kindOf(it.name));
+  const viewer = previews.map(it => ({ name: it.name, path: here(it.name), kind: kindOf(it.name) }));
+  for (const item of items) {
+    const target = here(item.name);
+    const tile = mk("div", "gcard");
+    const open = mk("button", "shared-open");
+    open.type = "button";
+    const image = mk("span", "gimg");
+    const fallback = () => { image.innerHTML = `<span class="gico k-${iconKind(item)}">${ico(iconKind(item))}</span>`; };
+    if (!item.dir && /\.(jpe?g|png|gif)$/i.test(item.name)) {
+      const img = new Image();
+      img.alt = "";
+      img.loading = "lazy";
+      img.onerror = fallback;
+      img.src = endpoint("thumb", target) + "&w=384";
+      image.append(img);
+    } else fallback();
+    const label = mk("span", "gname");
+    label.textContent = item.name;
+    label.title = item.name;
+    open.append(image, label);
+    open.onclick = guard(() => {
+      if (item.dir) return openSharedFolder(share, target);
+      if (previews.includes(item)) return openViewer(viewer, previews.indexOf(item), endpoint);
+      download(target);
+    });
+    tile.append(open);
+    if (share.write) {
+      const more = mk("button", "ib gmore", ico("more"));
+      more.type = "button";
+      more.title = more.ariaLabel = `Actions for ${item.name}`;
+      more.onclick = e => {
+        e.stopPropagation();
+        actionSheet(item.name, [
+          ...(item.dir ? [] : [{ label: "Download", run: () => download(target) }]),
+          { label: "Rename", run: () => shareDialog("Rename", nameField(item.name), "Rename", data => mutate("rename", target, data.get("name"))) },
+          { label: "Delete", danger: true, run: () => shareDialog("Move to the owner's trash?", `<p>${esc(item.name)}</p>`, "Delete", () => mutate("delete", target)) },
+        ]);
+      };
+      tile.append(more);
+    }
+    grid.append(tile);
+  }
+}
+
 async function tabFiles() {
   const m = $("main");
   state.me = await api("/api/me");
@@ -874,11 +1230,18 @@ async function tabFiles() {
         <div class="chips">${state.encrypted ? `<span class="chip">${ico("lock")} Encrypted</span>` : ""}${state.tls ? `<span class="chip">${ico("shield")} HTTPS</span>` : ""}<span class="chip dim">${fmt(Math.max(0, quota - used))} free</span></div></div>
     </div>
     ${state.locked ? `<div class="card" style="border-color:var(--accent);padding:16px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>${ico("lock")} Files are locked. Names are visible, but opening, previewing and uploading need your passphrase.</span><button id="ul" class="ghost">Unlock</button></div>` : ""}
+    <div class="card sh-panel" hidden id="folder-sharing"></div>
     <div class="card files" id="fcard"><div class="selbar" id="selbar" hidden><button class="ib" id="sx" aria-label="Clear selection">${ico("x")}</button><b id="sc"></b><span style="flex:1"></span><button class="ghost" id="sa">Select all</button><i class="selbreak"></i><button class="ghost" id="sd">${ico("download")} Download</button><button class="ghost" id="smv">${ico("folder")} Move to…</button><button class="danger" id="sr">${ico("trash")} <span class="sel-long">Move to trash</span><span class="sel-short">Trash</span></button></div><div class="toolbar" style="margin-top:0"><div class="crumbs" id="crumbs"></div>
       <span class="seg"><button id="vl" title="List view" aria-label="List view">${ico("list")}</button><button id="vg" title="Photo gallery" aria-label="Photo gallery">${ico("gridview")}</button></span>
-      <button class="ghost ${state.group ? "on" : ""}" id="grp" title="Group by date" aria-pressed="${state.group}">${ico("calendar")} By date</button><button class="ghost" id="mk">${ico("plus")} New folder</button><button id="up">${ico("upload")} Upload</button><input type="file" id="file" multiple hidden></div>
+      <button class="ghost ${state.group ? "on" : ""}" id="grp" title="Group by date" aria-pressed="${state.group}">${ico("calendar")} By date</button><button class="ghost" id="mk">${ico("plus")} New folder</button><button class="ghost" id="shr" hidden>${ico("users")} Share</button><button id="up">${ico("upload")} Upload</button><input type="file" id="file" multiple hidden></div>
     <div class="drop" id="drop">${ico("upload")} Drop files here to upload</div><div id="prog"></div>
     <div class="flist" id="tbl"><div class="fhead mono"><span>Name</span><span class="h-sz">Size</span><span class="h-dt">Modified</span><span></span></div><div id="rows"></div></div><div class="gal" id="gal" hidden></div></div>`;
+  if (!state.locked) {
+    const panel = $("folder-sharing");
+    folderSharesPanel(panel).catch(error => { panel.textContent = error.message; });
+  } else {
+    $("folder-sharing").hidden = true;
+  }
   const parts = state.path.split("/").filter(Boolean);
   let acc = ""; let html = `<a data-p="" style="display:inline-flex;align-items:center;gap:6px">${ico("home")} Home</a>`;
   parts.forEach(p => { acc += "/" + p; html += `${ico("chev")}<a data-p="${esc(acc)}">${esc(p)}</a>`; });
@@ -896,6 +1259,7 @@ async function tabFiles() {
   $("vl").onclick = () => setView("list"); $("vg").onclick = () => setView("gallery");
   const data = await api("/api/list?path=" + encodeURIComponent(state.path));
   const rows = $("rows"), gal = $("gal");
+  const sharedIn = state.path ? [] : await incomingShares();
   const fp = it => state.path + "/" + it.name;
   const viewable = data.items.filter(it => !it.dir && kindOf(it.name));
   const openIt = it => {
@@ -968,8 +1332,9 @@ async function tabFiles() {
     if (e.key === "Escape" && state.sel.size) { state.sel.clear(); state.selApi.refresh(); }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a") { e.preventDefault(); state.selApi.all(); }
   }); }
+  if (sharedIn.length) addSharedFolders(gallery ? gal : rows, gallery, sharedIn);
   const emptyHTML = `<div class="empty">${NEST}<b>${state.path ? "This folder is empty" : "No files yet"}</b><span>Upload files, or back up a device from the Backup tab.</span></div>`;
-  if (!data.items.length) { rows.innerHTML = emptyHTML; gal.innerHTML = emptyHTML; }
+  if (!data.items.length && !sharedIn.length) { rows.innerHTML = emptyHTML; gal.innerHTML = emptyHTML; }
   if (gallery) {
     groups.forEach(g => { addHead(gal, g); g.items.forEach(it => {
       const c = document.createElement("div"); c.className = "gcard";
@@ -1067,7 +1432,7 @@ function buildGroups(items, group) {
 }
 
 // Full-screen viewer: images, video, audio, PDFs and text, with ← → keys and swipe between files.
-function openViewer(items, start) {
+function openViewer(items, start, shared) {
   let i = Math.max(0, start);
   const ov = document.createElement("div"); ov.className = "viewer";
   ov.innerHTML = `<div class="vbar"><span class="vtitle" id="vt"></span><span class="vc" id="vc"></span><span style="flex:1"></span>
@@ -1075,14 +1440,14 @@ function openViewer(items, start) {
     <div class="vstage" id="vs"></div><div class="vppl" id="vppl"></div><button class="vnav" id="vp" aria-label="Previous">${ico("chev").replace("<svg ", '<svg style="transform:scaleX(-1)" ')}</button><button class="vnav" id="vn" aria-label="Next" style="left:auto;right:14px">${ico("chev")}</button>`;
   document.body.appendChild(ov);
   const q = id => ov.querySelector("#" + id);
-  const src = it => "/api/view?path=" + encodeURIComponent(it.path);
+  const src = it => shared ? shared("view", it.path) : "/api/view?path=" + encodeURIComponent(it.path);
   function show() {
     const it = items[i], st = q("vs"); st.innerHTML = "";
     q("vt").textContent = it.name; q("vc").textContent = items.length > 1 ? `${i + 1} / ${items.length}` : "";
     q("vp").hidden = q("vn").hidden = items.length < 2;
     let el;
     if (it.kind === "image") { el = document.createElement("img"); el.src = src(it); el.alt = it.name; el.className = "vimg"; el.onclick = () => el.classList.toggle("zoom"); }
-    else if (it.kind === "video" && !playsHere(it.path)) { el = document.createElement("button"); el.textContent = "Play"; el.onclick = () => { close(); openPlayer(it.path); }; }
+    else if (it.kind === "video" && !shared && !playsHere(it.path)) { el = document.createElement("button"); el.textContent = "Play"; el.onclick = () => { close(); openPlayer(it.path); }; }
     else if (it.kind === "video") { el = document.createElement("video"); el.src = src(it); el.controls = true; el.autoplay = true; el.playsInline = true; el.className = "vmedia"; }
     else if (it.kind === "audio") { el = document.createElement("audio"); el.src = src(it); el.controls = true; el.autoplay = true; }
     else if (it.kind === "pdf") { el = document.createElement("iframe"); el.src = src(it); el.className = "vpdf"; el.title = it.name; }
@@ -1094,7 +1459,7 @@ function openViewer(items, start) {
     st.appendChild(el);
     const nx = items[(i + 1) % items.length]; if (items.length > 1 && nx.kind === "image") new Image().src = src(nx); // preload the next photo
     const vp = q("vppl"); vp.innerHTML = "";
-    if (it.kind === "image") api("/api/people/photo?path=" + encodeURIComponent(it.path)).then(r => {
+    if (!shared && it.kind === "image") api("/api/people/photo?path=" + encodeURIComponent(it.path)).then(r => {
       if (items[i] !== it || !r.people.length) return;
       vp.innerHTML = r.people.map(p => `<button class="vchip" data-p="${esc(p.id)}" title="Open ${esc(p.name || "this person")}"><img alt="" src="/api/face?key=${encodeURIComponent(p.face)}"><span>${p.name ? esc(p.name) : "Add a name"}</span></button>`).join("");
       vp.querySelectorAll("[data-p]").forEach(b => b.onclick = ev => { ev.stopPropagation(); close(); state.person = b.dataset.p; state.tab = "people"; viewShell(); });
@@ -1105,7 +1470,7 @@ function openViewer(items, start) {
   const key = e => { if (e.key === "Escape") close(); else if (e.key === "ArrowRight") go(1); else if (e.key === "ArrowLeft") go(-1); };
   document.addEventListener("keydown", key);
   q("vx").onclick = close; q("vp").onclick = () => go(-1); q("vn").onclick = () => go(1);
-  q("vd").onclick = () => { location.href = "/api/download?path=" + encodeURIComponent(items[i].path); };
+  q("vd").onclick = () => { location.href = shared ? shared("download", items[i].path) : "/api/download?path=" + encodeURIComponent(items[i].path); };
   let sx = null;
   ov.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, { passive: true });
   ov.addEventListener("touchend", e => { if (sx === null || items.length < 2) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1); });
