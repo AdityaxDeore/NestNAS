@@ -108,6 +108,11 @@ label{display:block;margin:16px 0 6px;font:500 11px/1.2 var(--mono);letter-spaci
 .chip{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;font:500 11.5px/1.2 var(--mono);color:var(--ok);background:var(--ok-tint);border:1px solid var(--ok-bd)}
 .chip .ic{width:13px;height:13px}.chip.dim{color:var(--mute);background:transparent;border-color:var(--line)}
 code{font-family:var(--mono);font-size:.88em;color:var(--accent);background:var(--tint);padding:2px 7px;border-radius:7px;word-break:break-all}
+.cmdrow{display:flex;gap:8px;align-items:stretch;margin:12px 0}
+.cmdrow code{flex:1;min-width:0;padding:10px 12px;border-radius:12px;word-break:normal;overflow-wrap:break-word}
+.cmdrow code span{white-space:nowrap}
+.cmdrow button{flex:none}
+@media (max-width:520px){.cmdrow{flex-direction:column}.cmdrow button{align-self:flex-start}}
 pre{margin:10px 0;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;overflow:auto;font:12.5px/1.6 var(--mono)}
 details summary{cursor:pointer;color:var(--accent)}
 
@@ -685,11 +690,16 @@ const authShell = (eyebrow, title, inner) => `<div class="auth"><div class="auth
   <div class="card auth-card"><div class="eyebrow mono">${eyebrow}</div><h1>${title}</h1>${inner}</div></div></div>`;
 
 function viewSetupElsewhere(url) {
-  // Extract port from URL like http://localhost:8080
-  const match = url.match(/^http:\/\/[^:]+:(\d+)/);
-  const port = match ? match[1] : '8080';
+  // Read the port from the setup address itself (handles [::1] too); an
+  // address with no port means the scheme's default port.
+  let port = "8080";
+  try {
+    const u = new URL(url);
+    port = u.port || (u.protocol === "https:" ? "443" : "80");
+  } catch (e) { /* keep 8080, the usual setup port */ }
   const sshCmd = `ssh -L ${port}:localhost:${port} you@the-nas-computer`;
-  $app.innerHTML = authShell("Setup", "Set up <em>NestNAS</em>", `<p class="mute">For safety, setup only works on the computer NestNAS runs on. Open <b>${esc(url)}</b> there, <b>or use this SSH tunnel</b> to access it from elsewhere:<br><code class="mono">${esc(sshCmd)}</code> then open <b>http://localhost:${port}</b>, finish setup, then reload this page.</p><button class="fullbtn" id="again">Reload</button>`);
+  $app.innerHTML = authShell("Setup", "Set up <em>NestNAS</em>", `<p class="mute">For safety, setup only works on the computer NestNAS runs on. Open <b>${esc(url)}</b> there, <b>or use this SSH tunnel</b> to access it from elsewhere:</p><div class="cmdrow"><code><span>ssh</span> <span>-L</span> <span>${port}:localhost:${port}</span> <span>you@the-nas-computer</span></code><button class="ghost" id="cp" type="button">${ico("copy")} Copy</button></div><p class="mute">Then open <b>http://localhost:${port}</b>, finish setup, then reload this page.</p><button class="fullbtn" id="again">Reload</button>`);
+  $("cp").onclick = async () => { try { await navigator.clipboard.writeText(sshCmd); toast("Copied"); } catch (e) { prompt("Copy this command:", sshCmd); } };
   $("again").onclick = () => location.reload();
 }
 
