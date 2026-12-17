@@ -2052,7 +2052,7 @@ async function tabBackup() {
       const missing = [];
       for (let i = 0; i < entries.length; i += 1000) {
         const batch = entries.slice(i, i + 1000);
-        const r = await api("/api/backup/check", { body: { files: batch.map(x => ({ path: x.path, size: x.f.size })) } });
+        const r = await api("/api/backup/check", { body: { files: batch.map(x => ({ path: x.path, size: x.f.size, mtime: Math.floor((x.f.lastModified || 0) / 1000) })) } });
         r.missing.forEach(k => missing.push(batch[k]));
         skipped += r.have;
       }

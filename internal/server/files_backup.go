@@ -20,11 +20,26 @@ import (
 const maxCheck = 4000
 
 type backupFile struct {
-	Path string `json:"path"`
-	Size int64  `json:"size"`
+	Path  string `json:"path"`
+	Size  int64  `json:"size"`
+	MTime int64  `json:"mtime"` // unix seconds, 0 when the client does not send one
 }
 
-// backupCheck answers which of the given files are missing (absent, or present with a different size).
+// alreadyBackedUp reports whether the stored file is the same file the client
+// is offering: same size and, when the client sends one, the same modified
+// time. Size alone skipped a file edited without changing its size, leaving
+// the old content on the NAS. The upload stores the client's mtime (see
+// setPhotoDate), so an unchanged file still matches. A client that sends no
+// mtime keeps the old size-only behaviour.
+func alreadyBackedUp(fi os.FileInfo, plainSize, size, mtime int64) bool {
+	if !fi.Mode().IsRegular() || plainSize != size {
+		return false
+	}
+	return mtime <= 0 || fi.ModTime().Unix() == mtime
+}
+
+// backupCheck answers which of the given files are missing (absent, or present
+// with a different size or modified time).
 func (s *Server) backupCheck(w http.ResponseWriter, r *http.Request, u config.User) {
 	var d struct {
 		Files []backupFile `json:"files"`
@@ -43,7 +58,7 @@ func (s *Server) backupCheck(w http.ResponseWriter, r *http.Request, u config.Us
 			missing = append(missing, i) // let the upload report the real problem
 			continue
 		}
-		if fi, err := os.Lstat(abs); err == nil && fi.Mode().IsRegular() && s.plainSize(abs, fi) == f.Size {
+		if fi, err := os.Lstat(abs); err == nil && alreadyBackedUp(fi, s.plainSize(abs, fi), f.Size, f.MTime) {
 			continue
 		}
 		missing = append(missing, i)
