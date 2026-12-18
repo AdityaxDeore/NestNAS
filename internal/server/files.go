@@ -71,7 +71,7 @@ func (s *Server) list(w http.ResponseWriter, r *http.Request, u config.User) {
 		if strings.HasSuffix(d.Name(), ".part") && strings.HasPrefix(d.Name(), ".") {
 			continue // in-flight uploads
 		}
-		if internalName(d.Name()) && abs == root {
+		if sharedRequest(r) && !validSharedName(d.Name()) || internalName(d.Name()) && abs == root {
 			continue // hidden; shown in the Trash tab
 		}
 		info, err := d.Info()
@@ -149,7 +149,7 @@ func (s *Server) upload(w http.ResponseWriter, r *http.Request, u config.User) {
 	used := s.usedBytes(u.Name, root, true)
 	remaining := u.QuotaBytes - used
 	if remaining <= 0 || (r.ContentLength > 0 && r.ContentLength > remaining) {
-		jerr(w, 413, "Not enough space left in your NAS allowance")
+		jerr(w, 413, quotaMessage(r))
 		return
 	}
 	if free, ok := diskFree(root); ok && r.ContentLength > 0 && free < uint64(r.ContentLength)+uint64(config.GB/20) {
@@ -200,7 +200,7 @@ func (s *Server) upload(w http.ResponseWriter, r *http.Request, u config.User) {
 	if err != nil || n > remaining {
 		os.Remove(tmp.Name())
 		if err == nil {
-			jerr(w, 413, "Not enough space left in your NAS allowance")
+			jerr(w, 413, quotaMessage(r))
 		} else if errors.Is(err, errDiskFull) {
 			jerr(w, 507, "The laptop's disk is nearly full")
 		} else {
@@ -211,7 +211,7 @@ func (s *Server) upload(w http.ResponseWriter, r *http.Request, u config.User) {
 	if err := s.commitUpload(u, root, tmp.Name(), dest, n); err != nil {
 		os.Remove(tmp.Name())
 		if errors.Is(err, errOverQuota) {
-			jerr(w, 413, "Not enough space left in your NAS allowance")
+			jerr(w, 413, quotaMessage(r))
 		} else {
 			jerr(w, 500, "can't save file")
 		}
