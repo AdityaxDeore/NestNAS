@@ -1,6 +1,9 @@
 package server
 
 import (
+	"encoding/json"
+	"fmt"
+	"net/http"
 	"os"
 	"path/filepath"
 	"testing"
@@ -78,5 +81,72 @@ func TestAlreadyBackedUpNeedsSameSizeAndMtime(t *testing.T) {
 	// Older clients send no mtime: keep the size-only behaviour for them.
 	if !alreadyBackedUp(fi, fi.Size(), 17, 0) {
 		t.Error("no mtime sent: fall back to size only")
+	}
+}
+
+// A file edited without changing size is saved as "notes (2).txt"; the next
+// backup run must see that copy and not save "(3)", "(4)"... forever. A file
+// whose date is far in the future (setPhotoDate refuses it) must likewise be
+// recognised by size alone instead of re-uploading on every run.
+func TestBackupCheckUploadCheckEditedFile(t *testing.T) {
+	s := newTestServer(t, t.TempDir())
+	do := signedIn(t, s)
+	root, err := s.userRoot("admin")
+	if err != nil {
+		t.Fatal(err)
+	}
+	upload := func(name, body string, mtime int64) map[string]interface{} {
+		t.Helper()
+		url := fmt.Sprintf("/api/upload?path=/backup&name=%s&backup=1&mtime=%d", name, mtime)
+		w := do("PUT", url, body)
+		if w.Code != http.StatusOK {
+			t.Fatalf("upload %s: %d %s", name, w.Code, w.Body)
+		}
+		var out map[string]interface{}
+		if err := json.Unmarshal(w.Body.Bytes(), &out); err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	check := func(name string, size, mtime int64) []int {
+		t.Helper()
+		body := fmt.Sprintf(`{"files":[{"path":"/backup/%s","size":%d,"mtime":%d}]}`, name, size, mtime)
+		w := do("POST", "/api/backup/check", body)
+		if w.Code != http.StatusOK {
+			t.Fatalf("check %s: %d %s", name, w.Code, w.Body)
+		}
+		var out struct {
+			Missing []int `json:"missing"`
+		}
+		if err := json.Unmarshal(w.Body.Bytes(), &out); err != nil {
+			t.Fatal(err)
+		}
+		return out.Missing
+	}
+
+	upload("notes.txt", "balance: 1000 EUR", 1700000000)
+	if got := check("notes.txt", 17, 1700003600); len(got) != 1 {
+		t.Fatalf("edited file should be missing, got %v", got)
+	}
+	if out := upload("notes.txt", "balance: 9999 EUR", 1700003600); out["saved"] != "notes (2).txt" {
+		t.Fatalf("edited file saved as %v, want notes (2).txt", out["saved"])
+	}
+	if got := check("notes.txt", 17, 1700003600); len(got) != 0 {
+		t.Fatalf("second check should report the edited file present, missing=%v", got)
+	}
+	if out := upload("notes.txt", "balance: 9999 EUR", 1700003600); out["skipped"] != true {
+		t.Fatalf("re-upload should be skipped, got %v", out)
+	}
+	if _, err := os.Lstat(filepath.Join(root, "backup", "notes (3).txt")); !os.IsNotExist(err) {
+		t.Error("a third copy was saved; the (2) copy was not recognised")
+	}
+
+	future := time.Now().Add(48 * time.Hour).Unix() // camera with a wrong clock
+	upload("future.txt", "from the future", future)
+	if got := check("future.txt", 15, future); len(got) != 0 {
+		t.Fatalf("far-future file should be present by size, missing=%v", got)
+	}
+	if out := upload("future.txt", "from the future", future); out["skipped"] != true {
+		t.Fatalf("far-future re-upload should be skipped, got %v", out)
 	}
 }

@@ -166,8 +166,8 @@ func (s *Server) upload(w http.ResponseWriter, r *http.Request, u config.User) {
 		return
 	} else if err == nil && backup {
 		mt, _ := strconv.ParseInt(q.Get("mtime"), 10, 64)
-		if r.ContentLength >= 0 && alreadyBackedUp(fi, s.plainSize(dest, fi), r.ContentLength, mt) {
-			jsonOut(w, 200, map[string]interface{}{"ok": true, "skipped": true, "saved": name}) // already backed up
+		if matched, ok := s.backupPresent(dest, r.ContentLength, mt); r.ContentLength >= 0 && ok {
+			jsonOut(w, 200, map[string]interface{}{"ok": true, "skipped": true, "saved": filepath.Base(matched)}) // already backed up
 			return
 		}
 		dest = uniqueName(dest) // same name, different content: keep both
